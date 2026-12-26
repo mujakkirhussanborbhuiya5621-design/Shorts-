@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>RavYxy Video Feed</title>
+<style>
+:root{
+  --bg:#10172b; --panel:#17213a; --panel2:#0b1222; --gold:#f4c44e;
+  --text:#f7f8fc; --muted:#aab4c8; --line:#293653; --red:#ef4554;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif}
+body{overflow:hidden}
+button,input{font:inherit}
+button{border:0;color:inherit;cursor:pointer}
+.app{height:100dvh;display:flex;flex-direction:column;max-width:760px;margin:auto;background:var(--bg)}
+.topbar{height:56px;flex:none;display:flex;align-items:center;gap:12px;padding:0 14px;
+  background:#0c1325;border-bottom:1px solid var(--line)}
+.logo{font-size:22px;font-weight:800;letter-spacing:.3px;color:var(--gold)}
+.search{flex:1;min-width:0;background:#202b44;border:1px solid #34425f;border-radius:22px;
+  padding:10px 14px;color:white;outline:none}
+.search::placeholder{color:#b5bfd1}
+.topbtn{background:transparent;font-size:21px;padding:6px}
+.stories{height:91px;flex:none;display:flex;gap:13px;align-items:center;overflow-x:auto;
+  padding:10px 13px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.story{flex:none;width:60px;text-align:center;font-size:11px;color:var(--muted)}
+.story-ring{width:52px;height:52px;margin:0 auto 5px;border-radius:50%;padding:2px;
+  background:linear-gradient(135deg,var(--gold),#e84d65)}
+.story-inner{height:100%;border-radius:50%;display:grid;place-items:center;background:#273653;
+  border:2px solid var(--bg);font-size:20px;color:white}
+.feed{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:thin}
+.post{min-height:100%;scroll-snap-align:start;display:flex;flex-direction:column;
+  border-bottom:1px solid var(--line);background:var(--bg)}
+.post-head{height:54px;flex:none;display:flex;align-items:center;gap:10px;padding:7px 13px}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:#344666;color:var(--gold);font-weight:bold}
+.creator{flex:1;min-width:0}
+.creator strong{display:block;font-size:14px}
+.creator small{color:var(--muted);font-size:11px}
+.follow{background:#263653;border:1px solid #50617f;border-radius:18px;padding:7px 13px;font-size:12px}
+.video-wrap{position:relative;flex:1;min-height:190px;background:#05080f;display:grid;place-items:center;overflow:hidden}
+video{width:100%;height:100%;max-height:100%;object-fit:contain;background:#05080f}
+.center-play{position:absolute;width:62px;height:62px;border-radius:50%;background:#0009;
+  border:1px solid #ffffff88;font-size:27px;display:none;place-items:center}
+.video-wrap.paused .center-play{display:grid}
+.video-hint{position:absolute;left:12px;bottom:10px;font-size:11px;background:#0008;padding:5px 8px;border-radius:12px}
+.post-info{flex:none;padding:9px 13px 7px;background:#111a2e}
+.post-title{font-size:14px;font-weight:bold;margin-bottom:4px}
+.post-desc{font-size:12px;color:#c2cbda;line-height:1.4}
+.actions{display:flex;align-items:center;gap:0;padding-top:8px}
+.action{flex:1;background:transparent;text-align:center;font-size:12px;color:#e9edf6;padding:5px 2px}
+.action span{display:block;font-size:19px;margin-bottom:2px}
+.action.liked{color:#ff6473}
+.views{color:var(--muted);font-size:11px;margin-left:auto;padding:0 2px}
+.bottomnav{height:59px;flex:none;display:flex;justify-content:space-around;align-items:center;
+  background:#0c1325;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.navitem{flex:1;background:transparent;color:#aeb9cd;font-size:10px;text-align:center;padding:6px 0}
+.navitem b{display:block;font-size:19px;margin-bottom:2px}
+.navitem.active{color:var(--gold)}
+.empty{padding:35px 20px;text-align:center;color:var(--muted)}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;z-index:10}
+.modal.show{display:flex}
+.sheet{width:100%;max-width:760px;margin:auto;background:#17213a;border-radius:18px 18px 0 0;padding:16px}
+.sheet h3{margin:0 0 12px}
+.sheet textarea{width:100%;min-height:75px;background:#0d1528;color:white;border:1px solid #405071;
+  border-radius:10px;padding:10px;resize:vertical}
+.sheet button{background:var(--gold);color:#151b28;border-radius:9px;padding:10px 15px;margin-top:9px;font-weight:bold}
+@media(min-width:700px){.app{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="topbtn" aria-label="Menu" onclick="showMessage('Menu screen will be connected later.')">☰</button>
+    <div class="logo">RavYxy</div>
+    <input id="searchBox" class="search" placeholder="Search videos..." oninput="filterPosts(this.value)">
+    <button class="topbtn" aria-label="Notifications" onclick="showMessage('Notifications will be connected to your server.')">♢</button>
+  </header>
+
+  <section class="stories" aria-label="Stories">
+    <div class="story"><div class="story-ring"><div class="story-inner">＋</div></div>Your story</div>
+    <div class="story"><div class="story-ring"><div class="story-inner">R</div></div>Creator 1</div>
+    <div class="story"><div class="story-ring"><div class="story-inner">A</div></div>Creator 2</div>
+    <div class="story"><div class="story-ring"><div class="story-inner">M</div></div>Creator 3</div>
+    <div class="story"><div class="story-ring"><div class="story-inner">•••</div></div>More</div>
+  </section>
+
+  <main id="feed" class="feed">
+    <div class="empty">Loading videos…</div>
+  </main>
+
+  <nav class="bottomnav">
+    <button class="navitem active" onclick="navTo('Home')"><b>⌂</b>Home</button>
+    <button class="navitem" onclick="navTo('Shorts')"><b>▣</b>Shorts</button>
+    <button class="navitem" onclick="navTo('Create')"><b>＋</b>Create</button>
+    <button class="navitem" onclick="navTo('Following')"><b>♡</b>Follow</button>
+    <button class="navitem" onclick="navTo('Profile')"><b>◉</b>Profile</button>
+  </nav>
+</div>
+
+<div id="commentModal" class="modal" onclick="if(event.target===this)closeComments()">
+  <div class="sheet">
+    <h3>Comments</h3>
+    <div id="commentList" style="max-height:35vh;overflow:auto;color:#cbd4e4;font-size:13px">No comments loaded yet.</div>
+    <textarea id="commentText" placeholder="Write a comment..."></textarea>
+    <button onclick="sendComment()">Post comment</button>
+    <button onclick="closeComments()" style="background:#34425f;color:white;margin-left:8px">Close</button>
+  </div>
+</div>
+
+<script>
+/*
+  RAVYXY SERVER CONNECTION
+  1) Replace API_BASE with your real server address.
+  2) Your server should return a JSON array of videos (example below).
+  3) Set the endpoint paths to match your backend.
+  Do not put private API keys/passwords in this HTML file.
+*/
+const CONFIG = {
+  API_BASE: "",                 // Example: https://api.yourdomain.com
+  FEED_ENDPOINT: "/api/videos",
+  LIKE_ENDPOINT: "/api/videos/{id}/like",
+  VIEW_ENDPOINT: "/api/videos/{id}/view",
+  COMMENT_ENDPOINT: "/api/videos/{id}/comments",
+  SHARE_ENDPOINT: "/api/videos/{id}/share",
+  AUTOPLAY_MUTED: true
+};
+
+// Demo item is used until API_BASE is filled in. Replace sample video URL with a video
+// you own or have permission to use. It is not uploaded to your server.
+const DEMO_VIDEOS = [{
+  id:"demo-1", creatorName:"RavYxy Creator", creatorId:"@creator",
+  title:"RavYxy video feed test", description:"এটি WebViewer-এর পরীক্ষামূলক ভিডিও কার্ড।",
+  videoUrl:"", thumbnailUrl:"", views:0, likes:0, isShort:false
+}];
+
+let videos = [];
+let activeCommentVideoId = null;
+const viewedThisSession = new Set();
+const likedIds = new Set();
+
+function esc(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function apiUrl(path){ return CONFIG.API_BASE ? CONFIG.API_BASE.replace(/\/$/,"") + path : ""; }
+
+async function loadFeed(){
+  const feed = document.getElementById("feed");
+  if(!CONFIG.API_BASE){
+    videos = DEMO_VIDEOS;
+    renderFeed();
+    return;
+  }
+  try{
+    const response = await fetch(apiUrl(CONFIG.FEED_ENDPOINT), {headers:{"Accept":"application/json"}});
+    if(!response.ok) throw new Error("Feed request failed: " + response.status);
+    const data = await response.json();
+    videos = Array.isArray(data) ? data : (data.videos || []);
+    renderFeed();
+  }catch(error){
+    feed.innerHTML = '<div class="empty">ভিডিও লোড করা যায়নি। সার্ভারের API address ও response format পরীক্ষা করুন।<br><small>'+esc(error.message)+'</small></div>';
+  }
+}
+
+function renderFeed(){
+  const feed = document.getElementById("feed");
+  if(!videos.length){feed.innerHTML='<div class="empty">এখনো কোনো ভিডিও নেই।</div>';return;}
+  feed.innerHTML = videos.map((v,i)=>`
+    <article class="post" data-id="${esc(v.id)}" data-search="${esc((v.title||'')+' '+(v.creatorName||''))}">
+      <div class="post-head">
+        <div class="avatar">${esc((v.creatorName||'R').slice(0,1).toUpperCase())}</div>
+        <div class="creator"><strong>${esc(v.creatorName||'Creator')}</strong><small>${esc(v.creatorId||'')}</small></div>
+        <button class="follow" onclick="followCreator('${esc(v.creatorId||v.creatorName||'')}')">Follow</button>
+      </div>
+      <div class="video-wrap paused" id="wrap-${esc(v.id)}" onclick="toggleVideo('${esc(v.id)}')">
+        <video id="video-${esc(v.id)}" playsinline webkit-playsinline preload="metadata"
+          ${CONFIG.AUTOPLAY_MUTED?'muted':''} ${v.thumbnailUrl?'poster="'+esc(v.thumbnailUrl)+'"':''}
+          src="${esc(v.videoUrl||'')}" onplay="onVideoPlay('${esc(v.id)}')"
+          onpause="onVideoPause('${esc(v.id)}')" onended="onVideoPause('${esc(v.id)}')"></video>
+        <button class="center-play" aria-label="Play or pause" onclick="event.stopPropagation();toggleVideo('${esc(v.id)}')">▶</button>
+        <div class="video-hint">${v.isShort?'SHORTS':'VIDEO'} · Tap to play/pause</div>
+      </div>
+      <div class="post-info">
+        <div class="post-title">${esc(v.title||'Untitled video')}</div>
+        <div class="post-desc">${esc(v.description||'')}</div>
+        <div class="actions">
+          <button class="action ${likedIds.has(String(v.id))?'liked':''}" id="like-${esc(v.id)}" onclick="likeVideo('${esc(v.id)}')"><span>♥</span><i id="likes-${esc(v.id)}">${Number(v.likes)||0}</i> Like</button>
+          <button class="action" onclick="openComments('${esc(v.id)}')"><span>▤</span>Comment</button>
+          <button class="action" onclick="shareVideo('${esc(v.id)}')"><span>↗</span>Share</button>
+          <div class="views"><span id="views-${esc(v.id)}">${Number(v.views)||0}</span> views</div>
+        </div>
+      </div>
+    </article>`).join("");
+  setupAutoplay();
+}
+
+function toggleVideo(id){
+  const video=document.getElementById("video-"+id);
+  if(!video || !video.getAttribute("src")){showMessage("এই demo card-এ এখনো video URL বসানো নেই। Server-এর videoUrl দিতে হবে।");return;}
+  if(video.paused){ video.play().catch(()=>showMessage("ভিডিও চালাতে আবার Play চাপুন।")); }
+  else video.pause();
+}
+function onVideoPlay(id){
+  document.getElementById("wrap-"+id)?.classList.remove("paused");
+  // Count a view once per video per page session, when playback actually starts.
+  if(!viewedThisSession.has(String(id))){
+    viewedThisSession.add(String(id));
+    const item=videos.find(x=>String(x.id)===String(id));
+    if(item){item.views=(Number(item.views)||0)+1;const el=document.getElementById("views-"+id);if(el)el.textContent=item.views;}
+    postEvent(CONFIG.VIEW_ENDPOINT.replace("{id}",encodeURIComponent(id)),{videoId:id});
+  }
+}
+function onVideoPause(id){document.getElementById("wrap-"+id)?.classList.add("paused");}
+
+function setupAutoplay(){
+  if(!("IntersectionObserver" in window)) return;
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      const video=entry.target.querySelector("video");
+      if(!video) return;
+      if(entry.isIntersecting && entry.intersectionRatio>=0.65){
+        if(CONFIG.AUTOPLAY_MUTED){video.muted=true;video.play().catch(()=>{});}
+      }else{video.pause();}
+    });
+  },{threshold:[0,0.65,1]});
+  document.querySelectorAll(".post").forEach(post=>observer.observe(post));
+}
+
+async function postEvent(path,body){
+  if(!CONFIG.API_BASE)return;
+  try{await fetch(apiUrl(path),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});}
+  catch(e){console.warn("Server event failed",e);}
+}
+async function likeVideo(id){
+  const key=String(id), item=videos.find(x=>String(x.id)===key); if(!item)return;
+  if(likedIds.has(key)){showMessage("এই demo-তে Like একবারই করা যাবে।");return;}
+  likedIds.add(key);item.likes=(Number(item.likes)||0)+1;
+  document.getElementById("likes-"+id).textContent=item.likes;
+  document.getElementById("like-"+id).classList.add("liked");
+  await postEvent(CONFIG.LIKE_ENDPOINT.replace("{id}",encodeURIComponent(id)),{videoId:id});
+}
+function openComments(id){
+  activeCommentVideoId=id;document.getElementById("commentModal").classList.add("show");
+  document.getElementById("commentText").value="";
+  document.getElementById("commentList").textContent="Comments will load from your server after the comments API is connected.";
+}
+function closeComments(){document.getElementById("commentModal").classList.remove("show");}
+async function sendComment(){
+  const text=document.getElementById("commentText").value.trim();
+  if(!text){showMessage("আগে comment লিখুন।");return;}
+  if(CONFIG.API_BASE){
+    try{
+      const response=await fetch(apiUrl(CONFIG.COMMENT_ENDPOINT.replace("{id}",encodeURIComponent(activeCommentVideoId))),
+        {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text})});
+      if(!response.ok)throw new Error("Comment failed");
+    }catch(e){showMessage("Comment server-এ পাঠানো যায়নি।");return;}
+  }
+  document.getElementById("commentList").textContent="আপনার comment: "+text;
+  document.getElementById("commentText").value="";
+  if(!CONFIG.API_BASE)showMessage("Demo mode: comment শুধু এই পরীক্ষায় দেখানো হয়েছে, server-এ save হয়নি।");
+}
+async function shareVideo(id){
+  const url=location.href.split("#")[0]+"#video-"+encodeURIComponent(id);
+  try{
+    if(navigator.share) await navigator.share({title:"RavYxy video",url});
+    else if(navigator.clipboard){await navigator.clipboard.writeText(url);showMessage("Video link copied.");}
+    else showMessage(url);
+  }catch(e){}
+  postEvent(CONFIG.SHARE_ENDPOINT.replace("{id}",encodeURIComponent(id)),{videoId:id});
+}
+function followCreator(name){showMessage("Follow action: "+name+" — server endpoint connect করতে হবে।");}
+function navTo(name){
+  document.querySelectorAll(".navitem").forEach(b=>b.classList.remove("active"));
+  event.currentTarget.classList.add("active");
+  if(name==="Home"){document.getElementById("feed").scrollTo({top:0,behavior:"smooth"});return;}
+  showMessage(name+" page-এর আলাদা content পরের ধাপে connect করা হবে।");
+}
+function filterPosts(q){
+  const query=q.toLowerCase();
+  document.querySelectorAll(".post").forEach(p=>p.style.display=p.dataset.search.toLowerCase().includes(query)?"flex":"none");
+}
+function showMessage(message){
+  let box=document.getElementById("toast");
+  if(!box){box=document.createElement("div");box.id="toast";box.style.cssText="position:fixed;left:50%;bottom:75px;transform:translateX(-50%);background:#273653;color:white;padding:11px 15px;border-radius:12px;max-width:90%;font-size:13px;z-index:20;text-align:center";document.body.appendChild(box);}
+  box.textContent=message;box.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>box.style.display="none",2800);
+}
+loadFeed();
+</script>
+</body>
+</html>
