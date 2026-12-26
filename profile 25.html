@@ -1,0 +1,256 @@
+html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>RavYxy - Profile</title> <style> :root { --bg: #10172B; --card: #151C38; --text: #FFFFFF; --muted: #B8C0D4; --gold: #D4AF37; }
+{ box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 90px; } header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; position: sticky; top: 0; background: var(--bg); z-index: 10; } .brand { font-weight: 700; } .gold { color: var(--gold); } .banner { height: 130px; background: #FFFFFF; position: relative; width: 100%; cursor: pointer; } .banner-upload-btn { position: absolute; bottom: 10px; right: 12px; width: 32px; height: 32px; border-radius: 50%; background: rgba(21, 28, 56, 0.9); color: var(--gold); border: 1.5px solid var(--gold); font-size: 20px; font-weight: 700; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); transition: transform 0.15s ease, background 0.15s ease; z-index: 3; } .banner-upload-btn:hover { background: var(--gold); color: #1A1404; transform: scale(1.06); } .profile-header { text-align: center; padding: 0 14px 16px; margin-top: -42px; position: relative; z-index: 2; } .avatar-wrapper { position: relative; width: 84px; height: 84px; margin: 0 auto 10px; } .avatar { width: 84px; height: 84px; border-radius: 50%; background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; border: 3px solid var(--gold); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); cursor: pointer; } .avatar-upload-btn { position: absolute; bottom: 0; right: -2px; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: #1A1404; border: 2px solid var(--bg); font-size: 16px; font-weight: 800; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); transition: transform 0.15s ease, filter 0.15s ease; z-index: 3; } .avatar-upload-btn:hover { transform: scale(1.08); filter: brightness(1.08); } .stats { display: flex; justify-content: space-around; padding: 12px 14px; background: var(--card); margin: 10px 14px; border-radius: 12px; text-align: center; } .stat-num { font-weight: 700; color: var(--gold); font-size: 18px; } .actions { display: flex; gap: 8px; margin: 10px 14px; } .btn { flex: 1; padding: 10px; border-radius: 12px; border: 1px solid transparent; background: var(--card); color: var(--text); font-weight: 600; text-align: center; cursor: pointer; } .btn-primary { background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 28%, #B38728 52%, #FBF5B7 78%, #AA771C 100%); color: #1A1404; font-weight: 800; letter-spacing: 0.4px; border: 1px solid #F6E27A; box-shadow: 0 4px 16px rgba(212, 175, 55, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.75), inset 0 -1px 2px rgba(120, 82, 0, 0.45); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35); transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease; } .btn-primary:hover { filter: brightness(1.06); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.85); } .btn-primary.following { background: #1E293B; color: #E2E8F0; border: 1px solid #475569; box-shadow: none; text-shadow: none; } .media-card { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; } .item-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 4px 2px; } .item-action-btn { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600; padding: 6px 2px; border-radius: 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.1; } .item-action-btn:hover { background: rgba(255,255,255,0.08); color: var(--text); } .item-action-btn.liked { color: #FF4D6D; } .item-action-btn.saved { color: var(--gold); } .toast { position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%); background: rgba(21, 28, 56, 0.96); color: var(--text); border: 1px solid var(--gold); padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; z-index: 1100; box-shadow: 0 6px 18px rgba(0,0,0,0.45); display: none; } .tabs-nav { display: flex; border-bottom: 1px solid #1E2550; margin-top: 16px; background: var(--card); } .tab-btn { flex: 1; padding: 12px; background: none; border: none; color: var(--muted); font-weight: 600; text-align: center; cursor: pointer; border-bottom: 2px solid transparent; } .tab-btn.active { color: var(--gold); border-bottom: 2px solid var(--gold); } .tab-content { display: none; padding: 14px; } .tab-content.active { display: block; } .feed { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; max-width: 520px; margin-left: auto; margin-right: auto; } .photo-card { background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 16px; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(0,0,0,0.4); } .photo-card .feed-item.photo { width: 100%; height: auto; min-height: 220px; aspect-ratio: 4 / 5; margin: 0; border-radius: 0; border: none; box-shadow: none; position: relative; display: flex; align-items: flex-end; padding: 12px; color: #FFFFFF; font-size: 14px; font-weight: 600; background: linear-gradient(180deg, rgba(21,28,56,0.3) 0%, #0b1228 75%, rgba(0,0,0,0.9) 100%); } .photo-card-footer { padding: 12px; display: flex; flex-direction: column; gap: 10px; background: var(--card); } .photo-meta-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; } .photo-info-main { display: flex; gap: 10px; align-items: flex-start; } .photo-channel-avatar { width: 36px; height: 36px; border-radius: 50%; background: #1E293B; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: var(--gold); flex-shrink: 0; } .photo-text-meta { display: flex; flex-direction: column; gap: 2px; } .photo-title { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.3; } .photo-channel-name { font-size: 12px; color: var(--muted); } .video-card { background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 16px; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(0,0,0,0.4); } .video-card .feed-item.video { width: 100%; height: auto; min-height: 220px; aspect-ratio: 16 / 9; margin: 0; border-radius: 0; border: none; box-shadow: none; position: relative; background: linear-gradient(180deg, rgba(21,28,56,0.3) 0%, #0b1228 75%, rgba(0,0,0,0.9) 100%); display: flex; align-items: flex-end; padding: 12px; cursor: pointer; } .video-card-footer { padding: 12px; display: flex; flex-direction: column; gap: 10px; background: var(--card); } .video-meta-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; } .video-info-main { display: flex; gap: 10px; align-items: flex-start; } .video-channel-avatar { width: 36px; height: 36px; border-radius: 50%; background: #1E293B; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: var(--gold); flex-shrink: 0; } .video-text-meta { display: flex; flex-direction: column; gap: 2px; } .video-title { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.3; } .video-channel-name { font-size: 12px; color: var(--muted); } .video-play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; background: rgba(0, 0, 0, 0.55); border: 2px solid rgba(255, 255, 255, 0.85); color: #FFFFFF; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3; transition: transform 0.15s ease, background 0.15s ease; padding-left: 3px; } .video-play-btn:hover { background: rgba(0, 0, 0, 0.75); transform: translate(-50%, -50%) scale(1.06); } .video-controls-bar { position: absolute; bottom: 10px; right: 10px; display: flex; align-items: center; gap: 8px; z-index: 3; } .video-sound-btn { background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.25); color: #FFFFFF; font-size: 13px; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; } .video-duration { background: rgba(0, 0, 0, 0.65); color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px; letter-spacing: 0.3px; } /* YouTube Full Video Player Modal */ .yt-player-modal { display: none; position: fixed; inset: 0; background: rgba(5,8,18,0.98); z-index: 1300; flex-direction: column; overflow-y: auto; } .yt-player-modal.open { display: flex; } .yt-player-container { width: 100%; aspect-ratio: 16 / 9; background: #000000; position: relative; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid rgba(255,255,255,0.1); } .yt-player-screen { width: 100%; height: 100%; background: linear-gradient(180deg, #151C38 0%, #0b1228 70%, #000000 100%); display: flex; align-items: center; justify-content: center; position: relative; } .yt-player-screen .video-play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; } .yt-player-close { position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.7); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.3); width: 36px; height: 36px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; } .yt-player-info { padding: 16px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; margin: 0 auto; width: 100%; box-sizing: border-box; } .yt-player-info .item-actions { width: 100%; box-sizing: border-box; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; } .yt-video-title { font-size: 18px; font-weight: 700; color: #FFFFFF; line-height: 1.35; } .yt-video-stats { font-size: 13px; color: var(--muted); } .yt-channel-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); } .yt-channel-left { display: flex; align-items: center; gap: 12px; } .yt-channel-avatar { width: 42px; height: 42px; border-radius: 50%; background: #1E293B; border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: var(--gold); } .yt-channel-meta { display: flex; flex-direction: column; gap: 2px; } .yt-channel-title { font-size: 15px; font-weight: 600; color: var(--text); } .yt-channel-subs { font-size: 12px; color: var(--muted); } .yt-subscribe-btn { background: var(--gold); color: #1A1404; font-weight: 700; border: none; padding: 8px 18px; border-radius: 999px; cursor: pointer; font-size: 13px; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 1.2; } .yt-subscribe-btn.subscribed { background: #1E293B; color: var(--muted); border: 1px solid #475569; } .muted { color: var(--muted); } .fab-plus { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: 56px; height: 56px; border-radius: 50%; background: var(--gold); color: #000000; border: none; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(212, 175, 55, 0.4); cursor: pointer; z-index: 1000; } 
+/* Reels Section Layout Fix */
+.reels-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 10px;
+}
+.reels-page-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+.reels-page-subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.reels-count-badge {
+  background: rgba(212, 175, 55, 0.16);
+  color: var(--gold);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.reels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 14px 20px;
+}
+@media (max-width: 340px) {
+  .reels-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.reel-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+}
+.reel-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: linear-gradient(160deg, #1a2342 0%, #0d1324 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+.reel-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(0, 0, 0, 0.65);
+  color: var(--gold);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+.reel-duration {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.reel-play-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+}
+.reel-overlay-meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 10px 10px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
+  color: #fff;
+}
+.reel-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.reel-views {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.reel-card .item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 4px;
+  gap: 2px;
+}
+.reel-card .item-action-btn {
+  padding: 4px 2px;
+  font-size: 10px;
+  min-width: 0;
+  flex: 1;
+}
+</style> </head> <body> <header> <div class="brand">RavYxy <span class="gold">•</span></div> <div class="muted" onclick="openSettings()" style="cursor: pointer;" title="Settings">⚙️</div> </header> <div class="banner" onclick="openGallery()" title="Open Gallery"> <button type="button" class="banner-upload-btn" onclick="event.stopPropagation(); openGallery('post')" aria-label="Upload video from banner" title="Upload Video">+</button> </div> <div class="profile-header"> <div class="avatar-wrapper"> <div class="avatar" onclick="openFullscreenAvatar()" title="View Fullscreen Avatar">R</div> <button type="button" class="avatar-upload-btn" onclick="event.stopPropagation(); openGallery('post')" aria-label="Upload video from profile" title="Upload Video">+</button> </div> <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 2px;"> <h2 id="profileName" style="margin: 0; font-size: 20px;">RavYxy</h2> <button type="button" onclick="editProfileName()" style="background: rgba(212,175,55,0.15); border: 1px solid var(--gold); color: var(--gold); border-radius: 6px; padding: 2px 6px; font-size: 11px; cursor: pointer;" title="Edit Profile Name">✏️ Edit</button> </div> <div class="muted" id="profileHandle" style="cursor: pointer;" onclick="editProfileUsername()" title="Click to edit username">@ravyxy • Creator</div> </div> <div class="stats"> <div> <div class="stat-num" id="postCount">6</div> <div class="muted">Posts</div> </div> <div style="cursor: pointer;" onclick="showFollowingStats()"> <div class="stat-num">125K</div> <div class="muted">Followers</div> </div> <div> <div class="stat-num">450</div> <div class="muted">Following</div> </div> </div> <div class="actions"> <button class="btn btn-primary" style="flex: 1;" onclick="toggleFollow(this)">Follow</button> </div> <div class="tabs-nav"> <button class="tab-btn active" onclick="switchTab(event, 'all')">All</button> <button class="tab-btn" onclick="switchTab(event, 'reels')">Reels</button> <button class="tab-btn" onclick="switchTab(event, 'photos')">Photos</button> </div>
+<div id="all" class="tab-content active"> <div class="feed"> <div class="photo-card"> <div class="feed-item photo">Photo 1</div> <div class="photo-card-footer"> <div class="photo-meta-row"> <div class="photo-info-main"> <div class="photo-channel-avatar">R</div> <div class="photo-text-meta"> <div class="photo-title">Photo 1 - Scenic Capture</div> <div class="photo-channel-name">RavYxy • @ravyxy • 3 days ago</div> </div> </div> </div> <div class="item-actions"> <button type="button" class="item-action-btn" onclick="toggleLike(this)" aria-label="Like"><span>♡</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="addComment(this, 'Photo 1')" aria-label="Comment"><span>💬</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="shareItem('Photo 1')" aria-label="Share"><span>↗</span><span>Share</span></button> <button type="button" class="item-action-btn" onclick="toggleSave(this)" aria-label="Save"><span>🔖</span><span class="label">Save</span></button> </div> </div> </div> <div class="video-card" onclick="openYtPlayer('Video 1 - Cinematic Masterpiece', 'RavYxy • 12K views • 2 days ago', '01:24')"> <div class="feed-item video"><span class="video-label">Video 1</span><button type="button" class="video-play-btn" onclick="event.stopPropagation(); openYtPlayer('Video 1 - Cinematic Masterpiece', 'RavYxy • 12K views • 2 days ago', '01:24')" aria-label="Play Video 1">▶</button><div class="video-controls-bar"><span class="video-duration">01:24</span><button type="button" class="video-sound-btn" onclick="event.stopPropagation(); toggleSound(event, this)" aria-label="Toggle Sound">🔇</button></div></div> <div class="video-card-footer"> <div class="video-meta-row"> <div class="video-info-main"> <div class="video-channel-avatar">R</div> <div class="video-text-meta"> <div class="video-title">Video 1 - Cinematic Masterpiece</div> <div class="video-channel-name">RavYxy • @ravyxy • 12K views • 2 days ago</div> </div> </div> </div> <div class="item-actions"> <button type="button" class="item-action-btn" onclick="event.stopPropagation(); toggleLike(this)" aria-label="Like"><span>♡</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="event.stopPropagation(); addComment(this, 'Video 1')" aria-label="Comment"><span>💬</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="event.stopPropagation(); shareItem('Video 1')" aria-label="Share"><span>↗</span><span>Share</span></button> <button type="button" class="item-action-btn" onclick="event.stopPropagation(); toggleSave(this)" aria-label="Save"><span>🔖</span><span class="label">Save</span></button> </div> </div> </div> <div class="photo-card"> <div class="feed-item photo">Photo 2</div> <div class="photo-card-footer"> <div class="photo-meta-row"> <div class="photo-info-main"> <div class="photo-channel-avatar">R</div> <div class="photo-text-meta"> <div class="photo-title">Photo 2 - Urban Explorations</div> <div class="photo-channel-name">RavYxy • @ravyxy • 4 days ago</div> </div> </div> </div> <div class="item-actions"> <button type="button" class="item-action-btn" onclick="toggleLike(this)" aria-label="Like"><span>♡</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="addComment(this, 'Photo 2')" aria-label="Comment"><span>💬</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="shareItem('Photo 2')" aria-label="Share"><span>↗</span><span>Share</span></button> <button type="button" class="item-action-btn" onclick="toggleSave(this)" aria-label="Save"><span>🔖</span><span class="label">Save</span></button> </div> </div> </div> <div class="video-card" onclick="openYtPlayer('Video 2 - Vlog & Adventures', 'RavYxy • 28K views • 5 days ago', '02:15')"> <div class="feed-item video"><span class="video-label">Video 2</span><button type="button" class="video-play-btn" onclick="event.stopPropagation(); openYtPlayer('Video 2 - Vlog & Adventures', 'RavYxy • 28K views • 5 days ago', '02:15')" aria-label="Play Video 2">▶</button><div class="video-controls-bar"><span class="video-duration">02:15</span><button type="button" class="video-sound-btn" onclick="event.stopPropagation(); toggleSound(event, this)" aria-label="Toggle Sound">🔇</button></div></div> <div class="video-card-footer"> <div class="video-meta-row"> <div class="video-info-main"> <div class="video-channel-avatar">R</div> <div class="video-text-meta"> <div class="video-title">Video 2 - Vlog & Adventures</div> <div class="video-channel-name">RavYxy • @ravyxy • 28K views • 5 days ago</div> </div> </div> </div> <div class="item-actions"> <button type="button" class="item-action-btn" onclick="event.stopPropagation(); toggleLike(this)" aria-label="Like"><span>♡</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="event.stopPropagation(); addComment(this, 'Video 2')" aria-label="Comment"><span>💬</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="event.stopPropagation(); shareItem('Video 2')" aria-label="Share"><span>↗</span><span>Share</span></button> <button type="button" class="item-action-btn" onclick="event.stopPropagation(); toggleSave(this)" aria-label="Save"><span>🔖</span><span class="label">Save</span></button> </div> </div> </div> <div class="photo-card"> <div class="feed-item photo">Photo 3</div> <div class="photo-card-footer"> <div class="photo-meta-row"> <div class="photo-info-main"> <div class="photo-channel-avatar">R</div> <div class="photo-text-meta"> <div class="photo-title">Photo 3 - Golden Hour Glow</div> <div class="photo-channel-name">RavYxy • @ravyxy • 1 week ago</div> </div> </div> </div> <div class="item-actions"> <button type="button" class="item-action-btn" onclick="toggleLike(this)" aria-label="Like"><span>♡</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="addComment(this, 'Photo 3')" aria-label="Comment"><span>💬</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="shareItem('Photo 3')" aria-label="Share"><span>↗</span><span>Share</span></button> <button type="button" class="item-action-btn" onclick="toggleSave(this)" aria-label="Save"><span>🔖</span><span class="label">Save</span></button> </div> </div> </div> <div class="video-card" onclick="openYtPlayer('Video 3 - Quick Highlights', 'RavYxy • 8.5K views • 1 week ago', '00:48')"> <div class="feed-item video"><span class="video-label">Video 3</span><button type="button" class="video-play-btn" onclick="event.stopPropagation(); openYtPlayer('Video 3 - Quick Highlights', 'RavYxy • 8.5K views • 1 week ago', '00:48')" aria-label="Play Video 3">▶</button><div class="video-controls-bar"><span class="video-duration">00:48</span><button type="button" class="video-sound-btn" onclick="event.stopPropagation(); toggleSound(event, this)" aria-label="Toggle Sound">🔇</button></div></div> <div class="video-card-footer"> <div class="video-meta-row"> <div class="video-info-main"> <div class="video-channel-avatar">R</div> <div class="video-text-meta"> <div class="video-title">Video 3 - Quick Highlights</div> <div class="video-channel-name">RavYxy • @ravyxy • 8.5K views • 1 week ago</div> </div> </div> </div> <div class="item-actions"> <button type="button" class="item-action-btn" onclick="event.stopPropagation(); toggleLike(this)" aria-label="Like"><span>♡</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="event.stopPropagation(); addComment(this, 'Video 3')" aria-label="Comment"><span>💬</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="event.stopPropagation(); shareItem('Video 3')" aria-label="Share"><span>↗</span><span>Share</span></button> <button type="button" class="item-action-btn" onclick="event.stopPropagation(); toggleSave(this)" aria-label="Save"><span>🔖</span><span class="label">Save</span></button> </div> </div> </div> </div> </div>
+<div id="reels" class="tab-content"> <div class="reels-page-header"> <div> <div class="reels-page-title">▶ Short Videos (Reels)</div> <div class="reels-page-subtitle">9:16 vertical short-form videos • Tap any reel to open full view</div> </div> <span class="reels-count-badge" id="reelsCount">3 Reels</span> </div> <div class="reels-grid" id="reelsGrid"> <div class="reel-card"> <div class="reel-player" onclick="openReelViewer('Shorts 1 - Quick Highlight', '00:45', '18K views')"> <span class="reel-badge">REEL</span> <span class="reel-duration">00:45</span> <button type="button" class="reel-play-btn" onclick="togglePlayVideo(event, this)" aria-label="Play Shorts 1">▶</button> <div class="reel-overlay-meta"> <div class="reel-title">Shorts 1 - Quick Highlight</div> <div class="reel-views">RavYxy • 18K views</div> </div> </div> <div class="item-actions"> <button type="button" class="item-action-btn" onclick="toggleLike(this)" aria-label="Like"><span>♡</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="addComment(this, 'Shorts 1')" aria-label="Comment"><span>💬</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="shareItem('Shorts 1')" aria-label="Share"><span>↗</span><span>Share</span></button> <button type="button" class="item-action-btn" onclick="toggleSave(this)" aria-label="Save"><span>🔖</span><span class="label">Save</span></button> </div> </div> <div class="reel-card"> <div class="reel-player" onclick="openReelViewer('Shorts 2 - Behind the Scenes', '00:58', '24K views')"> <span class="reel-badge">REEL</span> <span class="reel-duration">00:58</span> <button type="button" class="reel-play-btn" onclick="togglePlayVideo(event, this)" aria-label="Play Shorts 2">▶</button> <div class="reel-overlay-meta"> <div class="reel-title">Shorts 2 - Behind the Scenes</div> <div class="reel-views">RavYxy • 24K views</div> </div> </div> <div class="item-actions"> <button type="button" class="item-action-btn" onclick="toggleLike(this)" aria-label="Like"><span>♡</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="addComment(this, 'Shorts 2')" aria-label="Comment"><span>💬</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="shareItem('Shorts 2')" aria-label="Share"><span>↗</span><span>Share</span></button> <button type="button" class="item-action-btn" onclick="toggleSave(this)" aria-label="Save"><span>🔖</span><span class="label">Save</span></button> </div> </div> <div class="reel-card"> <div class="reel-player" onclick="openReelViewer('Shorts 3 - Mini Vlog', '00:32', '11K views')"> <span class="reel-badge">REEL</span> <span class="reel-duration">00:32</span> <button type="button" class="reel-play-btn" onclick="togglePlayVideo(event, this)" aria-label="Play Shorts 3">▶</button> <div class="reel-overlay-meta"> <div class="reel-title">Shorts 3 - Mini Vlog</div> <div class="reel-views">RavYxy • 11K views</div> </div> </div> <div class="item-actions"> <button type="button" class="item-action-btn" onclick="toggleLike(this)" aria-label="Like"><span>♡</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="addComment(this, 'Shorts 3')" aria-label="Comment"><span>💬</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="shareItem('Shorts 3')" aria-label="Share"><span>↗</span><span>Share</span></button> <button type="button" class="item-action-btn" onclick="toggleSave(this)" aria-label="Save"><span>🔖</span><span class="label">Save</span></button> </div> </div> </div> </div>
+<div id="photos" class="tab-content"> <div class="feed"> <div class="photo-card"> <div class="feed-item photo">Photo 1</div> <div class="photo-card-footer"> <div class="photo-meta-row"> <div class="photo-info-main"> <div class="photo-channel-avatar">R</div> <div class="photo-text-meta"> <div class="photo-title">Photo 1 - Scenic Capture</div> <div class="photo-channel-name">RavYxy • @ravyxy • 3 days ago</div> </div> </div> </div> <div class="item-actions"> <button type="button" class="item-action-btn" onclick="toggleLike(this)" aria-label="Like"><span>♡</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="addComment(this, 'Photo 1')" aria-label="Comment"><span>💬</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="shareItem('Photo 1')" aria-label="Share"><span>↗</span><span>Share</span></button> <button type="button" class="item-action-btn" onclick="toggleSave(this)" aria-label="Save"><span>🔖</span><span class="label">Save</span></button> </div> </div> </div> <div class="photo-card"> <div class="feed-item photo">Photo 2</div> <div class="photo-card-footer"> <div class="photo-meta-row"> <div class="photo-info-main"> <div class="photo-channel-avatar">R</div> <div class="photo-text-meta"> <div class="photo-title">Photo 2 - Urban Explorations</div> <div class="photo-channel-name">RavYxy • @ravyxy • 4 days ago</div> </div> </div> </div> <div class="item-actions"> <button type="button" class="item-action-btn" onclick="toggleLike(this)" aria-label="Like"><span>♡</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="addComment(this, 'Photo 2')" aria-label="Comment"><span>💬</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="shareItem('Photo 2')" aria-label="Share"><span>↗</span><span>Share</span></button> <button type="button" class="item-action-btn" onclick="toggleSave(this)" aria-label="Save"><span>🔖</span><span class="label">Save</span></button> </div> </div> </div> <div class="photo-card"> <div class="feed-item photo">Photo 3</div> <div class="photo-card-footer"> <div class="photo-meta-row"> <div class="photo-info-main"> <div class="photo-channel-avatar">R</div> <div class="photo-text-meta"> <div class="photo-title">Photo 3 - Golden Hour Glow</div> <div class="photo-channel-name">RavYxy • @ravyxy • 1 week ago</div> </div> </div> </div> <div class="item-actions"> <button type="button" class="item-action-btn" onclick="toggleLike(this)" aria-label="Like"><span>♡</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="addComment(this, 'Photo 3')" aria-label="Comment"><span>💬</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="shareItem('Photo 3')" aria-label="Share"><span>↗</span><span>Share</span></button> <button type="button" class="item-action-btn" onclick="toggleSave(this)" aria-label="Save"><span>🔖</span><span class="label">Save</span></button> </div> </div> </div> </div> </div>
+<!-- YouTube Full Video Player Modal --> <div id="ytPlayerModal" class="yt-player-modal" role="dialog" aria-modal="true" aria-label="YouTube Video Player"> <div class="yt-player-container"> <button type="button" class="yt-player-close" onclick="closeYtPlayer()" aria-label="Close Player">✕</button> <div class="yt-player-screen"> <button type="button" class="video-play-btn" onclick="togglePlayVideo(event, this)" aria-label="Play/Pause">▶</button> </div> </div> <div class="yt-player-info"> <div class="yt-video-title" id="ytModalTitle">Video Title</div> <div class="yt-video-stats" id="ytModalStats">12K views • 2 days ago</div> <div class="yt-channel-row"> <div class="yt-channel-left"> <div class="yt-channel-avatar">R</div> <div class="yt-channel-meta"> <div class="yt-channel-title">RavYxy</div> <div class="yt-channel-subs">125K subscribers</div> </div> </div> <button type="button" class="yt-subscribe-btn" onclick="toggleSubscribe(this)">Subscribe</button> </div> <div class="item-actions"> <button type="button" class="item-action-btn" onclick="toggleLike(this)" aria-label="Like"><span>♡</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="addComment(this, document.getElementById('ytModalTitle').textContent)" aria-label="Comment"><span>💬</span><span class="count">0</span></button> <button type="button" class="item-action-btn" onclick="shareItem(document.getElementById('ytModalTitle').textContent)" aria-label="Share"><span>↗</span><span>Share</span></button> <button type="button" class="item-action-btn" onclick="toggleSave(this)" aria-label="Save"><span>🔖</span><span class="label">Save</span></button> </div> </div> </div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div> <button class="fab-plus" onclick="openGallery('post')" aria-label="Create new post">+</button> <input type="file" id="galleryInput" accept="image/,video/" style="display: none;" onchange="handleGallerySelection(event)">
+<script> function switchTab(evt, tabName) { const contents = document.getElementsByClassName("tab-content"); for (let c of contents) { c.classList.remove("active"); } const buttons = document.getElementsByClassName("tab-btn"); for (let b of buttons) { b.classList.remove("active"); } document.getElementById(tabName).classList.add("active"); evt.currentTarget.classList.add("active"); } let galleryMode = "profile"; function openGallery(mode) { galleryMode = mode || "profile"; document.getElementById("galleryInput").click(); } function showFollowingStats() { alert("Following: 450 | Followers: 125K"); } function toggleFollow(btn) { const isFollowing = btn.classList.toggle("following"); btn.textContent = isFollowing ? "Following" : "Follow"; } function editProfileName() { const nameEl = document.getElementById("profileName"); const brandEl = document.querySelector(".brand"); const newName = prompt("Enter new profile name:", nameEl.textContent); if (newName && newName.trim()) { nameEl.textContent = newName.trim(); if (brandEl) { const goldSpan = brandEl.querySelector(".gold"); brandEl.innerHTML = newName.trim() + " " + (goldSpan ? goldSpan.outerHTML : '<span class="gold">•</span>'); } showToast("Profile name updated successfully!"); } } function editProfileUsername() { const handleEl = document.getElementById("profileHandle"); const newHandle = prompt("Enter new username / handle & role (e.g. @ravyxy • Creator):", handleEl.textContent); if (newHandle && newHandle.trim()) { handleEl.textContent = newHandle.trim(); showToast("Username updated successfully!"); } } function openYtPlayer(title, stats, duration) { const modal = document.getElementById("ytPlayerModal"); if (!modal) return; document.getElementById("ytModalTitle").textContent = title || "Video"; document.getElementById("ytModalStats").textContent = stats || "12K views"; modal.classList.add("open"); showToast("Opening YouTube player..."); } function closeYtPlayer() { const modal = document.getElementById("ytPlayerModal"); if (modal) modal.classList.remove("open"); } function toggleSubscribe(btn) { const subs = btn.classList.toggle("subscribed"); btn.textContent = subs ? "Subscribed" : "Subscribe"; showToast(subs ? "Subscribed to channel" : "Unsubscribed"); } function updatePostCount() { const countEl = document.getElementById("postCount"); const allItems = document.querySelectorAll("#all .feed .photo-card, #all .feed .video-card"); if (countEl) { countEl.textContent = allItems.length; } } function togglePlayVideo(evt, btn) { evt.stopPropagation(); const isPlaying = btn.classList.toggle("playing"); btn.textContent = isPlaying ? "⏸" : "▶"; showToast(isPlaying ? "Playing video" : "Paused video"); } function toggleSound(evt, btn) { evt.stopPropagation(); const isMuted = btn.classList.toggle("unmuted"); btn.textContent = isMuted ? "🔊" : "🔇"; showToast(isMuted ? "Sound on" : "Sound muted"); } let toastTimer; function showToast(msg) { const t = document.getElementById("toast"); if (!t) return; t.textContent = msg; t.style.display = "block"; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.style.display = "none"; }, 2200); } function toggleLike(btn) { const liked = btn.classList.toggle("liked"); const icon = btn.querySelector("span"); const countEl = btn.querySelector(".count"); let count = parseInt(countEl.textContent, 10) || 0; count = liked ? count + 1 : Math.max(0, count - 1); icon.textContent = liked ? "♥" : "♡"; countEl.textContent = count; btn.setAttribute("aria-pressed", liked ? "true" : "false"); } function addComment(btn, label) { const text = prompt("Add a comment for " + label + ":"); if (!text || !text.trim()) return; const countEl = btn.querySelector(".count"); countEl.textContent = (parseInt(countEl.textContent, 10) || 0) + 1; showToast("Comment added to " + label); } function shareItem(label) { const shareData = { title: "RavYxy - " + label, text: "Check out " + label + " on RavYxy", url: window.location.href }; if (navigator.share) { navigator.share(shareData).catch(() => {}); } else if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(shareData.text + " " + shareData.url).then(() => showToast("Link copied for " + label)).catch(() => showToast("Shared " + label)); } else { showToast("Shared " + label); } } function toggleSave(btn) { const saved = btn.classList.toggle("saved"); const labelEl = btn.querySelector(".label"); if (labelEl) labelEl.textContent = saved ? "Saved" : "Save"; btn.setAttribute("aria-pressed", saved ? "true" : "false"); showToast(saved ? "Saved to bookmarks" : "Removed from bookmarks"); } updatePostCount(); </script> 
+  <!-- Settings Modal -->
+  <div id="settingsModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:1500; align-items:center; justify-content:center; padding:20px;">
+    <div style="background:#151C38; border:1px solid var(--gold); border-radius:14px; width:100%; max-width:360px; padding:20px; color:#fff;">
+      <h3 style="margin-top:0; color:var(--gold); display:flex; justify-content:space-between; align-items:center;">
+        Settings
+        <span onclick="closeSettings()" style="cursor:pointer; font-size:18px;">✕</span>
+      </h3>
+      <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
+        <button class="btn" onclick="editProfileName(); closeSettings();" style="width:100%; text-align:left;">✏️ Edit Profile Name & Handle</button>
+        <button class="btn" onclick="openGallery('avatar'); closeSettings();" style="width:100%; text-align:left;">🖼️ Change Profile Picture</button>
+        <button class="btn" onclick="openGallery('banner'); closeSettings();" style="width:100%; text-align:left;">🌄 Change Banner Image</button>
+        <button class="btn" onclick="showToast('App version 2.4.0'); closeSettings();" style="width:100%; text-align:left;">ℹ️ About RavYxy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Avatar Modal -->
+  <div id="avatarModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:1600; align-items:center; justify-content:center;" onclick="closeFullscreenAvatar()">
+    <div style="position:relative; text-align:center;" onclick="event.stopPropagation()">
+      <div id="fullscreenAvatarContainer" style="width:280px; height:280px; border-radius:50%; background:var(--card); border:4px solid var(--gold); display:flex; align-items:center; justify-content:center; font-size:96px; font-weight:700; color:var(--gold); box-shadow: 0 8px 32px rgba(0,0,0,0.8);">R</div>
+      <button onclick="closeFullscreenAvatar()" style="position:absolute; top:-15px; right:-15px; background:#000; color:#fff; border:1px solid #fff; border-radius:50%; width:36px; height:36px; cursor:pointer; font-size:16px;">✕</button>
+    </div>
+  </div>
+
+  <script>
+    function openSettings() {
+      const m = document.getElementById("settingsModal");
+      if (m) m.style.display = "flex";
+    }
+    function closeSettings() {
+      const m = document.getElementById("settingsModal");
+      if (m) m.style.display = "none";
+    }
+    function openFullscreenAvatar() {
+      const m = document.getElementById("avatarModal");
+      const c = document.getElementById("fullscreenAvatarContainer");
+      const avatarEl = document.querySelector(".profile-header .avatar");
+      if (c && avatarEl) {
+        c.innerHTML = avatarEl.innerHTML;
+        c.style.background = window.getComputedStyle(avatarEl).background;
+        c.style.backgroundImage = window.getComputedStyle(avatarEl).backgroundImage;
+        c.style.backgroundSize = window.getComputedStyle(avatarEl).backgroundSize;
+        c.style.backgroundPosition = window.getComputedStyle(avatarEl).backgroundPosition;
+      }
+      if (m) m.style.display = "flex";
+    }
+    function closeFullscreenAvatar() {
+      const m = document.getElementById("avatarModal");
+      if (m) m.style.display = "none";
+    }
+
+    function syncProfileBranding(oldName, newName, newHandle) {
+      const nameToUse = (newName || "").trim();
+      const handleToUse = (newHandle || ("@" + nameToUse.toLowerCase().replace(/\s+/g, ""))).trim();
+      const initial = nameToUse ? nameToUse.charAt(0).toUpperCase() : "R";
+
+      const nameEl = document.getElementById("profileName");
+      if (nameEl && nameToUse) nameEl.textContent = nameToUse;
+
+      const brandEl = document.querySelector("header .brand");
+      if (brandEl && nameToUse) {
+        brandEl.innerHTML = nameToUse + ' <span class="gold">•</span>';
+      }
+
+      const handleEl = document.querySelector(".profile-header .muted");
+      if (handleEl && handleEl.textContent.includes("@")) {
+        const parts = handleEl.textContent.split("•");
+        handleEl.textContent = handleToUse + " • " + (parts[1] ? parts[1].trim() : "Creator");
+      }
+
+      document.querySelectorAll("h2, .yt-modal-channel-name, .photo-channel-name, .reel-views, .video-channel-name").forEach(el => {
+        let txt = el.textContent || "";
+        if (oldName && oldName !== nameToUse) {
+          txt = txt.split(oldName).join(nameToUse);
+        }
+        txt = txt.replace(/RavYxy/g, nameToUse);
+        txt = txt.replace(/@[a-zA-Z0-9._-]+/g, handleToUse);
+        el.textContent = txt;
+      });
+
+      const avatarEl = document.querySelector(".profile-header .avatar");
+      if (avatarEl) {
+        const cs = window.getComputedStyle(avatarEl);
+        const hasBgImg = cs.backgroundImage && cs.backgroundImage !== "none";
+        const innerImg = avatarEl.querySelector("img");
+        document.querySelectorAll(".photo-channel-avatar, .yt-modal-channel-avatar, #fullscreenAvatarContainer").forEach(target => {
+          if (innerImg) {
+            target.innerHTML = avatarEl.innerHTML;
+            target.style.backgroundImage = "none";
+          } else if (hasBgImg) {
+            target.innerHTML = "";
+            target.style.backgroundImage = cs.backgroundImage;
+            target.style.backgroundSize = "cover";
+            target.style.backgroundPosition = "center";
+          } else {
+            target.textContent = initial;
+          }
+        });
+      }
+    }
+
+    function editProfileName() {
+      const nameEl = document.getElementById("profileName");
+      const currentName = nameEl ? nameEl.textContent.trim() : "RavYxy";
+      const newName = prompt("Enter new profile name:", currentName);
+      if (!newName || !newName.trim()) return;
+      const trimmed = newName.trim();
+      const lowerHandle = "@" + trimmed.toLowerCase().replace(/\s+/g, "");
+      syncProfileBranding(currentName, trimmed, lowerHandle);
+      showToast("Profile name, handle, and avatar synced across all components!");
+    }
+  </script>
+</body> </html>
+=== Tab: Tab 2 (tabId: t.8fqxq5ke9krp) ===
