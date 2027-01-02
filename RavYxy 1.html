@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RavYxy</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #070d16;
+  color: #f3f7fb;
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  text-align: center;
+  background: linear-gradient(
+    145deg,
+    #070d16,
+    #101d30
+  );
+}
+
+.content {
+  width: 100%;
+  max-width: 420px;
+}
+
+.logo {
+  width: 100px;
+  height: 100px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 28px;
+  background: #14243a;
+  border: 2px solid #19c7b2;
+  color: #19c7b2;
+  font-size: 55px;
+  font-weight: bold;
+}
+
+.brand {
+  font-size: 38px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.brand span {
+  color: #19c7b2;
+}
+
+.tagline {
+  color: #9eafc2;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 10px;
+}
+
+h1 {
+  margin-top: 65px;
+  font-size: 29px;
+}
+
+.description {
+  color: #9eafc2;
+  font-size: 15px;
+  margin-bottom: 35px;
+}
+
+.start-button {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 13px;
+  background: #19c7b2;
+  color: #07131b;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.start-button:active {
+  background: #0e9f92;
+}
+
+.footer {
+  margin-top: 65px;
+  color: #9eafc2;
+  font-size: 11px;
+  line-height: 2.2;
+}
+
+.footer a {
+  color: #19c7b2;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<section class="screen">
+
+  <div class="content">
+
+    <div class="logo">R</div>
+
+    <div class="brand">
+      Rav<span>Y</span>xy
+    </div>
+
+    <div class="tagline">
+      YOUR WORLD • YOUR COMMUNITY
+    </div>
+
+    <h1>Welcome to RavYxy</h1>
+
+    <p class="description">
+      Connect. Share. Discover.
+    </p>
+
+    <button
+      class="start-button"
+      onclick="goToCountry()">
+      GET STARTED
+    </button>
+
+    <div class="footer">
+      <a href="#">Community Guidelines</a>
+      &nbsp; | &nbsp;
+      <a href="#">About RavYxy</a>
+      <br>
+      <a href="#">Privacy Policy</a>
+      &nbsp; | &nbsp;
+      <a href="#">Terms of Service</a>
+      <br>
+      <a href="#">Help & Support</a>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+function goToCountry() {
+  alert("Welcome to RavYxy!");
+}
+</script>
+
+</body>
+</html>
